@@ -14,8 +14,7 @@ Nhiệm vụ của bạn là thực hiện 1 loạt các thao tác này và in r
 
 Ví dụ:
 
-<pre>
-```cpp
+```
 //Gợi ý
 
 vector<int> v;
@@ -29,7 +28,6 @@ for(int i = 0; i < v.size(); i++){
 }
 cout << endl;
 ```
-</pre>
 
 Input Format
 
@@ -43,7 +41,7 @@ Output Format
 
 In ra EMPTY nếu vector rỗng, ngược lại in ra các phần tử trong vector trên 1 dòng.
 
-**input**
+**Input**
 ```
 7
 1 58
@@ -55,7 +53,7 @@ In ra EMPTY nếu vector rỗng, ngược lại in ra các phần tử trong vec
 1 2
 ```
 
-**output**
+**Output**
 ```
 52 81 12 2 
 ```
@@ -96,7 +94,7 @@ Các dãy con thoả mãn điều kiện tìm được liệt kê trên màn hì
 - Mỗi dòng ghi lại một dãy con. Hai phần tử khác nhau của dãy con được viết cách nhau bởi một khoảng trống.
 - Dòng cuối cùng ghi lại số các dãy con có tổng các phần tử đúng bằng K tìm được.
 
-**input**
+**Input**
 ```
 5
 40 87 73 47 22 
@@ -109,7 +107,45 @@ Các dãy con thoả mãn điều kiện tìm được liệt kê trên màn hì
 ```
 
 
-**output**
+**Output**
 ```
 70 87 47 22 
+```
+
+### CTDL_003 - [Vector]. Bài 3. Sắp xếp
+Cho vector V có N phần tử, nhiệm vụ của bạn là sắp xếp các phần tử trong vector theo thứ tự tăng dần, giảm dần sau đó in ra bằng cách dùng iterator.
+
+Để sắp xếp vector bạn dùng hàm sort trong thư viện
+
+```cpp
+#include <algorithm>
+
+//Tăng dần
+sort(v.begin(), v.end());
+
+//Giảm dần
+sort(v.begin(), v.end(), greater<int>());
+Input Format
+```
+
+Dòng 1 là N : số lượng phần tử trong vector. Dòng 2 là N số trong vector.
+
+Constraints
+
+1<=N<=1000. Các phần tử của vector là số nguyên 32bit.
+
+Output Format
+
+Dòng 1 in ra vector tăng dần, dòng 2 in ra vector giảm dần.
+
+**Input**
+```
+8
+992 763 670 344 67 268 298 852 
+```
+
+**Output**
+```
+67 268 298 344 670 763 852 992 
+992 852 763 670 344 298 268 67 
 ```
