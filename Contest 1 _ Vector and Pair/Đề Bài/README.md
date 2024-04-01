@@ -1,7 +1,6 @@
 # Đề cấu trúc dữ liệu và giải thuật
 
-## Author By : 
-	*<font color="#8A2BE2">Nịnh Thanh Khương (MAIY)</font>*
+## Author By : Nịnh Thanh Khương (MAIY)
 
 ### CTDL_001 _ [Vector]. Bài 1. Push Pop
 
