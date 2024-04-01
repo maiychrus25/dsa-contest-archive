@@ -14,7 +14,8 @@ Nhiệm vụ của bạn là thực hiện 1 loạt các thao tác này và in r
 
 Ví dụ:
 
-```
+```cpp
+#include <vector>
 //Gợi ý
 
 vector<int> v;
