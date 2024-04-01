@@ -1,6 +1,7 @@
 # Đề cấu trúc dữ liệu và giải thuật
 
-## HELLO Author By : <span style="color:#8A2BE2">*Nịnh Thanh Khương*</span>
+## Author By : 
+	<span style="color:#8A2BE2">*Nịnh Thanh Khương (MAIY)*</span>
 
 ### CTDL_001 _ [Vector]. Bài 1. Push Pop
 
@@ -233,9 +234,9 @@ Dòng 1 in ra vector sau lần lật 1, dòng 2 in ra vector sau lận lật 2.
 Với vector V bạn có thể dùng hàm max_element để tìm phần tử lớn nhất, min_element để tìm phần tử nhỏ nhất, accumulate để tính tổng. Cú pháp (Đối với mảng các bạn dùng (a, a + n)) :
 
 ```cpp
-    cout << *min_element(V.begin(), V.end()); 
-    cout << *max_element(V.begin(), V.end());
-    cout << accumulate(V.begin(), V.end(), 0);
+cout << *min_element(V.begin(), V.end()); 
+cout << *max_element(V.begin(), V.end());
+cout << accumulate(V.begin(), V.end(), 0);
 ```
 
 Input Format
@@ -268,7 +269,7 @@ Dòng 1 in ra phần tử nhỏ nhất, dòng 2 in ra phần tử lớn nhất, 
 Với vector V bạn có thể dùng hàm max_element để tìm phần tử lớn nhất, min_element để tìm phần tử nhỏ nhất, accumulate để tính tổng. Cú pháp (Đối với mảng các bạn dùng (a, a + n)) :
 
 ```cpp
-    pair<int, int>
+pair<int, int>
 ```
 
 để lưu tọa độ các điểm này. Sau đó duyệt vector và tính khoảng cách từ các điểm này về gốc tọa độ và lưu vào 1 vector sau đó in ra các phần tử trong vector khoảng cách này lấy 2 số sau dấu phẩy.
@@ -313,7 +314,7 @@ In ra đáp án của bài toán.
 Cho N điểm trong hệ tọa độ Oxyz, bạn hãy dùng vector
 
 ```cpp
-    pair<pair<int, int>, int>>
+pair<pair<int, int>, int>>
 ```
 
 để lưu tọa độ các điểm này. Sau đó duyệt vector và in ra tổng của tung độ, hoành độ, cao độ.
@@ -437,8 +438,8 @@ d 1
 Vector cũng như một kiểu dữ liệu bình thường, vì thế bạn có thể viết 1 hàm có tham số là vector hay 1 hàm trả về vector. Cho một vector chứa N số nguyên, bạn hãy viết hàm trả về 1 vector chứa các số nguyên tố trong dãy số đó. Bạn phải code tuân theo khuôn mẫu sau
 
 ```cpp
-    vector<int> prime_list(vector<int> v){
-    //tạo 1 vector mới sau đó duyệt v, tìm số nguyên tố và pushback vào
+vector<int> prime_list(vector<int> v){
+     //tạo 1 vector mới sau đó duyệt v, tìm số nguyên tố và pushback vào
     //trả về vector mới tạo
 }
 
