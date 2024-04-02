@@ -3,6 +3,17 @@
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
+#define fi first
+#define se second
+#define pb push_back
+#define sz size()
+#define FOR(i, a, b) for(int i = a; i < b; ++i)
+#define FORD(i, a, b) for(int i = a; i > b; --i)
+#define faster() ios_base::sync_with_stdio(0); cin.tie(NULL); cout.tie(NULL);
+#define vi vector<int>
+#define vll vector<ll>
+#define endl '\n'
+#define MAXN 10000001
 const int MOD = 1e9 + 7;
 
 ll binPow(ll a, ll b)
@@ -18,6 +29,7 @@ ll binPow(ll a, ll b)
 
 int main() 
 {
+    faster();
     int n; cin >> n;
     int a[n], b[n];
     for(int &x : a) cin >> x;
@@ -31,5 +43,6 @@ int main()
     cout << res << endl;
     return 0;
 }
+
 
 // Author : NỊNH THANH KHƯƠNG

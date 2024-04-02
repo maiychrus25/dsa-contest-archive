@@ -1,10 +1,45 @@
-// [Set Map]. Bài 1. Phần tử phân biệt
+// [Comparator_Binary Search]. Bài 1. Comparator
 
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
 #define fi first
 #define se second
+
+int Even(int n)
+{
+    int cnt = 0;
+    while(n)
+    {
+        int x = n % 10;
+        if(x%2==0) cnt++;
+        n/=10;
+    }
+    return cnt;
+}
+
+int Odd(int n)
+{
+    int cnt = 0;
+    while(n)
+    {
+        int x=n%10;
+        if(x%2==1) cnt++;
+        n/=10;
+    }
+    return cnt;
+}
+
+bool cmp(int a, int b)
+{
+    if(Even(a) != Even(b)) return Even(a) < Even(b);
+    else return a < b;
+}
+
+bool cmp1(int a, int b)
+{
+    return Odd(a) < Odd(b);
+}
 
 int main()
 {
@@ -13,13 +48,25 @@ int main()
     freopen("output.txt", "w", stdout);
     #endif
     int n; cin >> n;
-    set<int> se;
-    for(int i=0; i<n; i++)
+    int A[n], B[n];
+    for(int &x : A)
     {
-        int x; cin >> x;
-        se.insert(x);
+        cin >> x;
     }
-    cout << se.size() << endl;
+    int i = 0;
+    for(int &x : B)
+    {
+        x = A[i++];
+    }
+    sort(A, A + n, cmp);
+    for(int x : A) cout << x << " ";
+    cout << endl;
+
+    stable_sort(B, B + n, cmp1);
+    for(int x : B)
+    {
+        cout << x << " ";
+    }
     return 0;
 }
 
