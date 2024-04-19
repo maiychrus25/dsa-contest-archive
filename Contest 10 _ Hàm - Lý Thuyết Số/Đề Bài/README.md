@@ -133,7 +133,7 @@ NO
 ### CTDL_004 - [Hàm, Lý Thuyết Số]. Bài 4. Số Nguyên Tố Có Các Chữ Số Nguyên Tố.
 
 Viết chương trình đếm xem trong đoạn giữa 2 số a và b có bao nhiêu số là số nguyên tố và tất cả các chữ số của nó cũng là số nguyên tố. Gợi ý : viết hàm 2 là hàm số nguyên tố và hàm kiểm tra tất cả các chữ số của nó là số nguyên tố sau đó duyệt từ a đến b và kết hợp 2 hàm này để kiểm tra.
-
+```cpp
 bool ngto(int n){
     
 }
@@ -151,6 +151,8 @@ int main(){
         }
     }
 }
+```
+
 Input Format
 
 Gồm 2 số nguyên dương a và b.
