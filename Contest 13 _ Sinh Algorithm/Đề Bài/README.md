@@ -120,6 +120,7 @@ Output Format
 In ra các xâu AB, mỗi xâu được in trên 1 dòng.
 
 **Intput**
+```
 3 
 ```
 
