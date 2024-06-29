@@ -36,6 +36,8 @@ In ra n dòng, trong đó dòng thứ i in ra danh sách kề của đỉnh i. C
 5 : 2 
 ```
 
+Solution: https://ideone.com/h62Wqm
+
 ### CTDL_002 - [Graph].Bài 2. Chuyển từ danh sách kề sang danh sách cạnh.
 
 Cho đồ thị vô hướng G = được biểu diễn dưới dạng danh sách kề. Hãy chuyển đổi đồ thị dưới dạng danh sách kề này sang danh sách cạnh tương ứng.
@@ -70,6 +72,8 @@ In ra các cạnh trong đồ thị trên từng dòng, các cạnh được li�
 2 5
 3 5
 ```
+
+Solution: https://ideone.com/ZWKvM1 
 
 ### CTDL_003 - [Graph].Bài 3. Chuyển danh sách cạnh sang danh sách kề (có hướng).
 
