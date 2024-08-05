@@ -1,49 +1,69 @@
 #include <bits/stdc++.h>
+//@MAIY 07!!
 using namespace std;
 using ll = long long;
-const int mod = 1e9 + 7;
 
-struct query{
-    int l, r, d;
-};
+#ifndef MAIY
+#include "debug.h"
+#else
+#define debug(...) 166
+#endif
 
-query b[100005];
-ll F[100005], D[100005], D1[100005];
+#define fi first
+#define se second
 
-int main(){
-    ios::sync_with_stdio(false); cin.tie(0); cout.tie(0);
-    int n, m, k; cin >> n >> m >> k;
-    int a[n+1];
-    memset(F, 0, sizeof F);
-    memset(D, 0, sizeof D);
-    memset(D1, 0, sizeof D1);
-    for(int i=1; i<=n; i++) cin >> a[i];
-    for(int i=1; i<=m; i++){
-        cin >> b[i].l >> b[i].r >> b[i].d;
+const int mod = (int) 1e9 + 7;
+using T = pair<int, pair<int, int>>;
+
+signed main() {
+    cin.tie(0)->sync_with_stdio(0);
+
+    #ifndef MAIY
+        freopen("in1.txt", "r", stdin);
+    #endif
+
+    int n, m, k;
+    cin >> n >> m >> k;
+
+    vector <int> a(n + 1, 0);
+    for (int i = 1; i <= n; ++i)
+    	cin >> a[i];
+
+    vector <T> b(m + 1);
+    vector <int> F(n + 1);
+    vector <int> D(n + 1, 0);
+
+    for (int i = 1; i <= m; ++i)
+    	cin >> b[i].fi >> b[i].se.fi >> b[i].se.se;
+    
+    for (int i = 1; i <= k; ++i) {
+    	int l, r;
+    	cin >> l >> r;
+
+    	D[l] += 1;
+    	D[r + 1] -= 1;
     }
-    for(int i=1; i<=k; i++){
-        int l, r; cin >> l >> r;
-        D[l] += 1;
-        D[r+1] -= 1;
+
+    for (int i = 1; i <= n; ++i)
+    	D[i] = D[i] += D[i-1];
+
+    // creat prefix difference
+    for (int i = 1; i <= n; ++i)
+    	F[i] = a[i] - a[i-1];
+
+    for (int i = 1; i <= m; ++i) {
+    	T c = b[i];
+    	int ts = D[i];
+
+    	F[c.fi] += ts * c.se.se;
+    	F[c.se.fi + 1] -= ts * c.se.se; 
     }
-    for(int i=1; i<=m; i++){
-        if(i==1) F[i] = D[i];
-        else F[i] = F[i-1] + D[i];
-    }
-    for(int i=1; i<=n; i++){
-        if(i==1) D1[i] = a[i];
-        else D1[i] = a[i] - a[i-1];
-    }
-    for(int i=1; i<=m; i++){
-        query tmp = b[i];
-        int ts = F[i];
-        D1[tmp.l] += ts * tmp.d;
-        D1[tmp.r+1] -= ts * tmp.d;
-    }
-    for(int i=1; i<=n; i++){
-        if(i==1) D1[i] = D1[i];
-        else D1[i] = D1[i-1] + D1[i];
-    }
-    for(int i=1; i<=n; i++) cout << D1[i] << " ";
+
+    for (int i = 1; i <= n; ++i)
+    	F[i] = F[i] + F[i-1];
+
+    for (int i = 1; i <= n; ++i)
+    	cout << F[i] << " \n"[i == n];
+
     return 0;
-} 
+}
