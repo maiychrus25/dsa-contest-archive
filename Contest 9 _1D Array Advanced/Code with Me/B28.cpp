@@ -34,10 +34,10 @@ signed main() {
 
     for (int i = 0; i < n; ++i) {
     	if (mp.count(a[i] - k)) {
-			maxDistance = max(maxDistance, i - mp[a[i] - k]);
+		maxDistance = max(maxDistance, i - mp[a[i] - k]);
     	}
     	if (mp.count(a[i] + k)) {
-			maxDistance = max(maxDistance, i - mp[a[i] + k]);
+		maxDistance = max(maxDistance, i - mp[a[i] + k]);
     	}
     	if (!mp.count(a[i])) mp[a[i]] = i;
     }
