@@ -1400,13 +1400,8 @@ In ra các số đẹp trong đoạn a, b. Trong trường hợp không tồn t�
 
 **Output**
 ```
-9
-```
-**Intput**
-```
 66 222 252 282 414 434 444 474 494 525 555 585 595 606 616 636 646 666 696 777 828 858 868 888 969
 ```
-
 ### CTDL_028 - [Hàm, Lý Thuyết Số]. Bài 28. Số Lộc Phát.
 
 Một số được gọi là “lộc phát” nếu chỉ có các chữ số 0,6,8. Nhập vào một số nguyên hãy kiểm tra xem đó có phải số lộc phát hay không. Nếu đúng in ra 1, sai in ra 0.
