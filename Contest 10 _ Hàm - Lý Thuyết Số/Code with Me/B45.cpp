@@ -42,3 +42,62 @@ int main() {
     cout << res;
     return 0;
 }
+
+//or
+#include <bits/stdc++.h>
+//@MAIY 07!!
+using namespace std;
+using ll = long long;
+
+#ifndef MAIY
+#include "D:\CNTT\Source\debug.h"
+#else
+#define debug(...) 166
+#endif
+
+const int mod = (int) 1e9 + 7;
+const int N = (int) 1e6 + 5;
+
+string binaryString(int n) {
+  string bin = "";
+
+  while (n) {
+    bin += char ('0' + n % 2);
+    n /= 2;
+  }
+  return bin;
+}
+
+int binPow(int a, int b) {
+  int ans = 1;
+  while (b) {
+    if (b & 1) ans = (1LL * ans * a) % mod;
+    a = (1LL * a * a) % mod;
+    b >>= 1;
+  }
+  return ans;
+}
+
+signed main() {
+  cin.tie(0) -> sync_with_stdio(0);        
+
+  #ifndef MAIY 
+    freopen("in1.txt", "r", stdin); 
+  #endif
+
+  int n, k;
+  cin >> n >> k;
+  string bin = binaryString(k);
+
+  int ans = 0;
+  for (int i = 0; i < bin.length(); ++i) {
+    if (bin[i] == '1') {
+      ans += binPow(n, i);
+      ans %= mod;
+    }
+  }
+
+  cout << ans << '\n';
+
+  return 0;
+}
