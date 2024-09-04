@@ -31,3 +31,42 @@ int main()
         cout << fixed << setprecision(2) << p.se << endl;
     }
 }  
+
+
+// way 2
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const int MOD = 1e9 + 7;
+using T = pair <int, int>;
+
+int main() {
+	map <string, T> mp;
+	
+	
+	string s; int a, b;
+	while (cin >> s >> a >> b) {
+		if (mp.count(s)) {
+			int x = mp[s].first;
+			int y = mp[s].second;
+			mp[s] = {x + a * b, a + y};
+		}
+ 		else mp[s] = {a * b, a};
+	}
+	
+	vector <pair <string, double>> ans;
+	for (auto it : mp) {
+		string name = it.first;
+		double point = 1.0 * it.second.first / it.second.second;
+		ans.push_back({name, point});
+	}
+	
+	sort (ans.begin(), ans.end(), [&] (auto o1, auto o2) {
+		return o1.first > o2.first;
+	});
+	for (auto it : ans) {
+		cout << it.first << " " << fixed << setprecision(2) << it.second << "\n";
+	}
+	
+	return 0;
+}
