@@ -50,3 +50,62 @@ int main(){
     cout << cnt << endl;
     return 0;  
 }
+
+
+// or
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const int MOD = 1e9 + 7;
+using T = pair <int, int>;
+
+int n, m;
+int a[1005][1005];
+int dx[] = {-1, 0, 0, 1};
+int dy[] = {0, -1, 1, 0};
+	
+//
+//void loang(int i, int j) {
+//	a[i][j] = 0;
+//	for (int k = 0; k < 4; ++k) {
+//		int nx = i + dx[k];;
+//		int ny = j + dy[k];
+//		if (nx >= 0 && nx <= n - 1 && ny >= 0 && ny <= m - 1 && a[nx][ny]) {
+//			loang(nx, ny);
+//		}
+//	}	
+//}
+
+int main() {
+	cin >> n >> m;
+	
+	for (int i = 0; i < n; ++i) {
+		for (int j = 0; j < m; ++j) {
+			cin >> a[i][j];
+		}
+	}
+	
+	function<void(int, int)> loang = [&] (int i, int j) {
+		a[i][j] = 0;
+		for (int k = 0; k < 4; ++k) {
+			int nx = i + dx[k];;
+			int ny = j + dy[k];
+			if (nx >= 0 && nx <= n - 1 && ny >= 0 && ny <= m - 1 && a[nx][ny] == 1) {
+				loang(nx, ny);
+			}
+		}
+	};
+	
+	int ans = 0;
+	for (int i = 0; i < n; ++i) {
+		for (int j = 0; j < m; ++j)	{
+			if (a[i][j] == 1) {
+				ans++;
+				loang(i, j);
+			}		
+		}
+	}
+	cout << ans << "\n";
+	
+	return 0;
+}
