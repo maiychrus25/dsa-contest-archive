@@ -40,3 +40,14 @@ int main(){
     }
     return 0;  
 }
+
+// cach 3
+if (n < m) return -1;
+else if (n == m && s < 7) return s;
+else if (n == m && s >= 7) return -1;
+else if (n > m && s >= 8 && n - m == 1) return -1; 
+else if (6 * n < 7 * m && s > 8) return -1;
+else {
+    int ans = s * m;
+    return (ans + n - 1) / n;
+}
