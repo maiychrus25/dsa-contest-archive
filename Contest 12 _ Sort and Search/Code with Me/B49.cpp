@@ -1,0 +1,16 @@
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+const int mod = 1e9 + 7;
+
+int main(){
+    ios::sync_with_stdio(false); cin.tie(0); cout.tie(0);
+    int n; cin >> n;
+    int a[n];
+    for(int &x : a) cin >> x;
+    sort(a, a + n);
+    int l=0, r=(n % 2 == 1 ? n / 2 + 1 : n / 2);
+    while(r<n) cout << a[l++] << " " << a[r++] << " ";
+    if(n % 2) cout << a[l++] << " ";
+    return 0;
+}
