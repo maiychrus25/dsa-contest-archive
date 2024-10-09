@@ -42,3 +42,48 @@ int main()
     cout << res << endl;
     return 0;
 }
+
+// exactly by 100%
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+#define ALL(x) (x).begin(), (x).end()
+#define REP(i, n) for (int i = 0; i < (n); ++i)
+#define fi first
+#define se second
+
+const int N = 2e5 + 5;
+using T = pair<int, int>;
+
+int n, k;
+int a[N];
+
+ll f(ll x) {
+  ll ans = 0;
+  for (int i = 0; i < n; ++i) {
+    ans += x / a[i];
+  }
+  return ans;
+}
+
+signed main() {
+  cin.tie(0)->sync_with_stdio(0);
+
+  cin >> n >> k;
+  for (int i = 0; i < n; ++i) cin >> a[i];
+
+  ll left = 0, right = 1LL * *min_element(a, a + n) * k, ans = -1;
+
+  while (left <= right) {
+    ll mid = (left + right) >> 1;
+    if (f(mid) >= k || f(mid) < 0) {
+      ans = mid;
+      right = mid - 1;
+    }
+    else left = mid + 1;
+  }
+  cout << ans << '\n';
+
+  return 0;
+}
