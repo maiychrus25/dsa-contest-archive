@@ -40,8 +40,10 @@ int main() {
     freopen("input.txt", "r", stdin);
     freopen("output.txt", "w", stdout);
     #endif 
+    
     faster();
     string s; cin >> s;
+    
     for(int i=0; i<s.length(); i++){
         char c = s[i];
         int idx = i;
