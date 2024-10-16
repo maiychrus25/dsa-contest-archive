@@ -25,6 +25,7 @@ int main()
     return 0; 
 }
 
+// or
 #include <bits/stdc++.h>
 //@MAIY 07!!
 using namespace std;
