@@ -130,7 +130,7 @@ signed main() {
   for (int i = 0; i < n; ++i)
     cin >> a[i];
 
-  ll left = *max_element(nums.begin(), nums.end()), right = 1e18, ans = -1;
+  ll left = *max_element(a, a + n), right = 1e18, ans = -1;
   
   while (left <= right) {
     ll mid = (left + right) >> 1;
