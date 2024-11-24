@@ -39,7 +39,7 @@ int main(){
     faster();
     cin >> n >> k;
     for(int i=0; i<n; i++) cin >> a[i];
-    int left = 1, right = k * *max_element(a, a + n), res = -1;
+    int left = *max_element(a, a + n), right = k * accumulate(a, a + n), res = -1;
     while(left<=right){
         int mid = (left + right) >> 1;
         if(f(mid)<=k){
@@ -80,3 +80,68 @@ public:
         return res;
     }
 };
+
+// Update Last Version
+/**
+ *    author:  tourist
+ *    created: 2024.11.23 21:17:25
+**/
+
+#include <bits/stdc++.h>
+//@MAIY 07!!
+using namespace std;
+using ll = long long;
+
+#ifdef MAIY
+#include "debug.h"
+#else
+#define debug(...) 166
+#endif
+
+#define ALL(x) (x).begin(), (x).end()
+#define REP(i, n) for (int i = 0; i < (n); ++i)
+#define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
+#define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
+
+const int N = 2e5 + 5;
+int a[N], n, k;
+
+ll f(ll mid) {
+  int partition = 1;
+  ll sum = 0;
+  for (int i = 0; i < n; ++i) {
+    sum += a[i];
+    if (sum > mid) {
+      partition++;
+      sum = a[i];
+    } 
+  }
+  return partition;
+}
+
+signed main() {
+  cin.tie(0) -> sync_with_stdio(0);        
+
+  #ifdef MAIY 
+    freopen("in1", "r", stdin); 
+  #endif
+
+  cin >> n >> k;
+  for (int i = 0; i < n; ++i)
+    cin >> a[i];
+
+  ll left = *max_element(nums.begin(), nums.end()), right = 1e18, ans = -1;
+  
+  while (left <= right) {
+    ll mid = (left + right) >> 1;
+    cout << mid << " ";
+    if (f(mid) <= k || mid < 0) {
+      ans = mid;
+      right = mid - 1;
+    } else left = mid + 1;
+  }
+
+  cout << ans << "\n";
+
+  return 0;
+}
