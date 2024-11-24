@@ -1332,7 +1332,7 @@ In một số nguyên: số mảng con.
 **Output**
 ```
 10
-
+```
 ### CTDL_042 - [Sắp xếp - Tìm Kiếm]. Bài 42. Mảng con dài nhất mà mỗi phần tử chỉ xuất hiện 1 lần.
 
 Bạn được cung cấp một danh sách phát của một đài phát thanh kể từ khi đài đó được thành lập. Danh sách bài hát có tổng cộng n bài hát. Chuỗi các bài hát liên tiếp dài nhất mà mỗi bài hát là duy nhất?
