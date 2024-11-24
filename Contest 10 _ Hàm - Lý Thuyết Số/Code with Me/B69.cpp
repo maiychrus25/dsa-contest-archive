@@ -47,7 +47,7 @@ int main()
     return 0;
 }
 
-// OR
+// OR Last Update Version
 #include <bits/stdc++.h>
 //@MAIY 07!!
 using namespace std;
