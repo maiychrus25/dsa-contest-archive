@@ -19,11 +19,16 @@
 ## DP Matrix
 - Practice:
     + https://oj.vnoi.info/problem/latgach4
+
     + https://oj.vnoi.info/problem/c11cal 
 	+ solution: https://ideone.com/wOOiXP
+
     + https://oj.vnoi.info/problem/errichto_matexp_stringmood
 	+ solution: https://ideone.com/i1MRRY
+
     + https://oj.vnoi.info/problem/errichto_matexp_cntpath
+
+    + 
 
 ## Trick DP & DP + DS
 ### DP On Tree
@@ -51,6 +56,8 @@
 
   - https://oj.vnoi.info/problem/nkracing (mst)
 	+ solution: https://ideone.com/n4Juvy
+	
+  - https://oj.vnoi.info/problem/vnempire (mst)
 
 #### Shortest Path: Dijkstra, Floyd, BFS
   - https://oj.vnoi.info/problem/bestpot (Dijkstra)
@@ -70,3 +77,23 @@
 
   - https://oj.vnoi.info/problem/roads (Dijkstra)
 	+ solution: https://ideone.com/Fu5e0I
+	
+  - https://cses.fi/problemset/task/1195
+	+ solution: https://ideone.com/qHT55V
+
+  - https://oj.vnoi.info/problem/PWRFAIL
+	+ solution: https://ideone.com/Gg8DBC
+
+  - https://oj.vnoi.info/problem/VDANGER
+	+ solution: https://ideone.com/8WkzLl
+
+  - https://oj.vnoi.info/problem/XUCXAC
+ 
+
+#### BIT & Segment Tree
+  - https://oj.vnoi.info/problem/atcoder_dp_q
+  - https://oj.vnoi.info/problem/gss
+  - https://oj.vnoi.info/problem/nklineup
+  - https://oj.vnoi.info/problem/NKINV
+  - https://oj.vnoi.info/problem/fc133_charcnt
+  - https://cses.fi/problemset/task/1190
