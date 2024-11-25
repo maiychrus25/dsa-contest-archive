@@ -28,8 +28,6 @@
 
     + https://oj.vnoi.info/problem/errichto_matexp_cntpath
 
-    + 
-
 ## Trick DP & DP + DS
 ### DP On Tree
 #### DSU + MST (Prim, Kruskal)
