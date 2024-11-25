@@ -56,3 +56,61 @@ int main(){
     return 0;  
 }
 
+// Last Update Version
+/**
+ *    author:  tourist
+ *    created: 2024.11.23 21:17:25
+**/
+
+#include <bits/stdc++.h>
+//@MAIY 07!!
+using namespace std;
+using ll = long long;
+
+#ifdef MAIY
+#include "debug.h"
+#else
+#define debug(...) 166
+#endif
+
+#define ALL(x) (x).begin(), (x).end()
+#define REP(i, n) for (int i = 0; i < (n); ++i)
+#define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
+#define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
+
+const int N = 2e5 + 5;
+int a[N], n, k;
+
+ll f(ll mid) {
+  int ans = 0;
+  for (int i = 0; i < n; ++i) {
+    ans += ceil(1.0 * a[i] / mid);
+  }
+  return ans;
+}
+
+signed main() {
+  cin.tie(0) -> sync_with_stdio(0);        
+
+  #ifdef MAIY 
+    freopen("in1", "r", stdin); 
+  #endif
+
+  cin >> n >> k;
+  for (int i = 0; i < n; ++i)
+    cin >> a[i];
+
+  ll left = 1, right = 1e18, ans = -1;
+
+  while (left <= right) {
+    ll mid = (left + right) >> 1;
+    if (f(mid) <= k || mid < 0) {
+      ans = mid;
+      right = mid - 1;
+    } else left = mid + 1;
+  }
+
+  cout << ans << "\n";
+
+  return 0;
+}
