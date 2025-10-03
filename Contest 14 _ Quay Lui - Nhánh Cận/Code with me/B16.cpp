@@ -64,3 +64,30 @@ int main() {
     backTrack(1, t[idx]-'0', "");
     return 0;
 }
+
+// cach 3: 03/10/2025
+#include <bits/stdc++.h>
+using namespace std;
+
+string s;
+map <int, string> ans = {{0, ""}, {1, ""}, {2, "abc"}, {3, "def"}, {4, "ghi"}, {5, "jkl"}, {6, "mno"}, {7, "pqrs"}, {8, "tuv"}, {9, "wxyz"}};
+
+void Try(int i, string t) {
+    if (i >= (int) s.size()) {
+        cout << t << "\n";
+        return;
+    }
+    int x = (s[i] - '0');
+    for (int j = 0; j < (int) ans[x].length(); ++j) {
+        Try(i + 1, t + ans[x][j]);
+    }
+}
+
+signed main() {
+    cin.tie(0) -> sync_with_stdio(0);  
+
+    cin >> s;
+    Try(0, "");
+
+    return 0;
+}
