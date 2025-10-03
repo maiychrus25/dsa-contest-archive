@@ -794,6 +794,7 @@ In ra các tập con thỏa mãn theo thứ tự từ điển tăng dần, nếu
 ```
 
 **Intput**
+```
 6
 3 5 4 5 4 2 
 ```
