@@ -52,3 +52,56 @@ int main(){
     cout << ans << endl;
     return 0;  
 }          
+
+// Last Update: 10-10-2025
+#include <bits/stdc++.h>
+using namespace std;
+
+#define ll long long
+
+const int N = 1e3 + 5;
+int vis[N], low[N], disc[N], AP[N], timer = 0;
+vector <int> adj[N];
+
+void DFS(int u, int pa) {
+    vis[u] = 1;
+    int cnt = 0;
+    disc[u] = low[u] = ++timer;
+
+    for (int v : adj[u]) {
+        if (!vis[v]) {
+            ++cnt;
+            DFS(v, u);
+            low[u] = min(low[u], low[v]);
+            if (pa != -1 && low[v] >= disc[u]) AP[u] = 1;
+        } else low[u] = min(low[u], disc[v]);
+    }
+
+    if (pa == -1 && cnt > 1) AP[u] = 1;
+}
+
+signed main() {
+    cin.tie(0) -> sync_with_stdio(0);
+
+    int n, m;
+    cin >> n >> m;
+
+    for (int i = 1; i <= m; ++i) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    for (int i = 1; i <= n; ++i) {
+        if (!vis[i]) {
+            DFS(i, -1);
+        }
+    }
+    
+    int ans = 0;
+    for (int i = 1; i <= n; ++i) ans += AP[i];
+    cout << ans << "\n";
+
+    return 0;
+}
