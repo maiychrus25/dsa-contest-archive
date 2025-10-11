@@ -138,3 +138,98 @@ int main(){
     solve();
     return 0;
 } 
+
+// Last Update: 12-10-2025
+#include <bits/stdc++.h>
+using namespace std;
+
+#define ll long long
+
+const int N = 5e2 + 5;
+int a[N][N], n, m;
+int s1 = -1, s2 = -1, t1 = -1, t2 = -1;
+int vis[N][N][5][5];
+
+int dx[] = {-1, 0, 0, 1};
+int dy[] = {0, -1, 1, 0};
+
+bool DFS(int x, int y, int k_prev, int cnt) {
+    if (x == s1 && y == s2) return true;
+
+    a[x][y] = 0;
+    for (int k = 0; k < 4; ++k) {
+        int nx = x + dx[k];
+        int ny = y + dy[k];
+        if (nx >= 1 && nx <= n && ny >= 1 && ny <= m && a[nx][ny] == 1) {
+            if (k == k_prev) {
+                if (DFS(nx, ny, k, cnt)) return true;
+            } else if (k != k_prev && cnt + 1 <= 3) {
+                if (DFS(nx, ny, k, cnt + 1)) return true;
+            }
+        }
+    }
+    a[x][y] = 1;
+    return false;
+}
+
+
+void BFS() {
+    using T = pair <pair <int, int>, pair <int, int>>;
+    queue <T> q;
+    for (int k = 0; k < 4; ++k) {
+        q.push({{s1, s2}, {k, 0}});
+        vis[s1][s2][k][0] = 1;
+    }
+    while (!q.empty()) {
+        T it = q.front(); q.pop();
+        int x = it.first.first;
+        int y = it.first.second;
+        int k_prev = it.second.first;
+        int cnt = it.second.second;
+
+        for (int k = 0; k < 4; ++k) {
+            int nx = x + dx[k];
+            int ny = y + dy[k];
+            if (nx >= 1 && nx <= n && ny >= 1 && ny <= m && a[nx][ny] == 1) {
+                int new_cnt = (k == k_prev ? 0 : 1) + cnt;
+                if (new_cnt <= 2 && !vis[nx][ny][k][new_cnt]) {
+                    if (nx == s1 && ny == s2) {
+                        cout << "YES" << "\n";
+                        return;
+                    }
+                    vis[nx][ny][k][new_cnt] = 1;
+                    q.push({{nx, ny}, {k,new_cnt}});
+                }
+            }
+        }
+    }
+    cout << "NO" << "\n";
+}
+
+signed main() {
+    cin.tie(0) -> sync_with_stdio(0);
+
+    cin >> n >> m;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 1; j <= m; ++j) {
+            char c;
+            cin >> c;
+            if (c == '.') a[i][j] = 1;
+            else if (c == '*') a[i][j] = 0;
+            else if (c == 'S') {
+                t1 = i; t2 = j;
+                a[i][j] = 1;
+            } else if (c == 'T') {
+                s1 = i; s2 = j;
+                a[i][j] = 1;
+            }
+        }
+    }
+
+    if (DFS(t1, t2, -1, 0)) cout << "YES" << "\n";
+    else cout << "NO" << "\n";
+
+    BFS();
+
+    return 0;
+}
