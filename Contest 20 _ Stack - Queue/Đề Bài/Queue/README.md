@@ -210,6 +210,7 @@ Output Format
 ```
 
 **Output**
+```
 31
 31
 31
